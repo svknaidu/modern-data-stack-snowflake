@@ -1,0 +1,29 @@
+version: 2
+
+# null checks
+models:
+  - name: stg_sales
+    description: "Staged sales data from raw JSON"
+    columns:
+      - name: order_id
+        description: "Primary key for orders"
+        tests:
+          - unique
+          - not_null
+
+# automated schema checks
+  - name: fct_orders
+    description: "Fact table for orders in Star Schema"
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: amount
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['> 0']

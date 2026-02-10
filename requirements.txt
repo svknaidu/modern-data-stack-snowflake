@@ -1,0 +1,6 @@
+apache-airflow==2.9.0
+apache-airflow-providers-snowflake
+apache-airflow-providers-google
+dbt-snowflake==1.8.0
+pandas
+snowflake-connector-python
